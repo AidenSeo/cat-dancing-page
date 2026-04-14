@@ -1,0 +1,95 @@
+.dancing-cat-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  min-height: 340px;
+}
+
+.cat-svg {
+  width: 200px;
+  height: 280px;
+  will-change: transform;
+  filter: drop-shadow(0 8px 16px rgba(0,0,0,0.15));
+}
+
+@media (max-width: 480px) {
+  .cat-svg {
+    width: 160px;
+    height: 224px;
+  }
+  .dancing-cat-wrapper {
+    min-height: 280px;
+  }
+}
+
+/* 댄싱 상태 */
+.cat-container.dancing {
+  animation: dance 1s ease-in-out infinite;
+  cursor: pointer;
+}
+
+/* 휴식 상태 */
+.cat-container.resting {
+  animation: breathe 2.5s ease-in-out infinite;
+  cursor: pointer;
+}
+
+/* 꼬리 */
+.tail-animate {
+  animation: tailWag 0.4s ease-in-out infinite alternate;
+  transform-origin: 130px 200px;
+}
+
+/* 귀 */
+.ear-animate {
+  animation: earWiggle 0.3s ease-in-out infinite;
+}
+.ear-animate-reverse {
+  animation: earWiggle 0.3s ease-in-out infinite reverse;
+}
+
+/* 눈 깜빡임 */
+.eye-animate {
+  animation: blink 2s ease-in-out infinite;
+  transform-origin: center;
+}
+
+/* 그림자 */
+.shadow-animate {
+  animation: shadowPulse 1s ease-in-out infinite;
+  transform-origin: 100px 270px;
+}
+
+/* 음표 */
+.music-note {
+  position: absolute;
+  top: 20px;
+  font-size: 28px;
+  color: #ff6b6b;
+  animation: floatNote linear infinite;
+  user-select: none;
+  pointer-events: none;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* 별 반짝이 */
+.sparkle {
+  position: absolute;
+  font-size: 16px;
+  color: #ffd700;
+  animation: sparkle ease-in-out infinite;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* 상태 텍스트 */
+.cat-status {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #8b4513;
+  letter-spacing: 0.5px;
+  text-align: center;
+  min-height: 1.5em;
+}
